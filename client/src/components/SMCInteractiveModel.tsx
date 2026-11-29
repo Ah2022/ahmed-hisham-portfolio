@@ -42,7 +42,7 @@ export default function SMCInteractiveModel() {
           <Dialog.Trigger asChild>
             <button className="smc-launch"><Box size={18} aria-hidden="true" /> Launch interactive 3D <ArrowUpRight size={18} aria-hidden="true" /></button>
           </Dialog.Trigger>
-          <small>Explore the reconstructed façade in 3DView2. Play tour follows the Basement 5 parking aisles in the detailed 3DView export.</small>
+          <small>Explore the reconstructed façade in 3DView2. Play tour crosses the whole of Basement 5 in cutaway, then follows the parking aisles at eye level in the detailed 3DView model.</small>
         </div>
       </section>
       <Dialog.Portal>
