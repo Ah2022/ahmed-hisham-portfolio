@@ -71,13 +71,22 @@
   align-items: center;
   color: var(--automation-accent, #5eead4);
 }
-.engine-status {
-  border: 1px solid var(--border);
-  border-radius: 30px;
-  font-size: 11px;
-  padding: 8px 12px;
-  flex-shrink: 0;
-  color: var(--muted-foreground);
+.engine-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 16px;
+}
+.engine-links a,
+.automation-signature .evidence-note a {
+  color: var(--automation-accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.engine-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 .workflow-nodes {
   display: grid;
@@ -158,14 +167,6 @@
   font-size: 15px;
   line-height: 1.8;
   color: var(--muted-foreground);
-}
-.workflow-inspector a {
-  display: inline-flex;
-  gap: 8px;
-  align-items: center;
-  color: var(--automation-accent);
-  font-size: 13px;
-  margin-top: 24px;
 }
 .workflow-inspector dl {
   margin: 0;
@@ -650,10 +651,6 @@
   }
   .engine-header h3 {
     font-size: 24px;
-  }
-  .engine-status {
-    font-size: 10px;
-    flex-shrink: 1;
   }
   .workflow-nodes {
     grid-template-columns: 1fr;

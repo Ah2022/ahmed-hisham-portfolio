@@ -1,4 +1,4 @@
-import { automationTools } from "./portfolio";
+import { automationTools, type AutomationTool } from "./portfolio";
 export interface WorkflowNode {
   title: string;
   description: string;
@@ -14,6 +14,7 @@ export interface AutomationWorkflow {
   color: string;
   summary: string;
   status: string;
+  resources?: Pick<AutomationTool, "repository" | "guides">;
   nodes: WorkflowNode[];
 }
 type Step = [string, string, string, string, string, string];
@@ -28,7 +29,8 @@ function workflow(
     name: tool.name,
     color: tool.color,
     summary: tool.summary,
-    status: "Personal tool · documented in CV",
+    status: tool.host,
+    resources: tool,
     nodes: steps.map(
       ([title, description, input, output, technology, benefit]) => ({
         title,
@@ -45,11 +47,11 @@ function workflow(
 export const automationWorkflows: AutomationWorkflow[] = [
   workflow(
     "clashresolveai",
-    "Potential application: SMC Hospital service coordination. This is a relevant workflow, not a confirmed project deployment.",
+    "Example: review a floor’s pipe and duct crossings, then assign the confirmed issues.",
     [
       [
-        "Revit Elements",
-        "Read model identifiers, categories, systems and bounding geometry from the active model.",
+        "Full Scan",
+        "Choose a level, categories and loaded links for a coordination scan. Review the workload estimate before starting.",
         "Revit elements and linked model context",
         "Element records with bounds and system tags",
         "C# · .NET 4.8 · Revit API",
@@ -64,16 +66,16 @@ export const automationWorkflows: AutomationWorkflow[] = [
         "Avoids testing every element against every other element.",
       ],
       [
-        "Clash Grouping",
-        "Group related conflicts into actionable issues instead of treating every overlap as a separate task.",
+        "Confirm and Group",
+        "Confirm hard clashes by solid intersection, then group related conflicts for review.",
         "Detected pairs, system tags and locations",
         "Grouped coordination issues",
         "C# · rule-based grouping",
         "Helps an engineer review one service-routing problem as a whole.",
       ],
       [
-        "SQLite Issue Store",
-        "Keep issue identities and lifecycle records available between coordination reviews.",
+        "Dashboard Review",
+        "Inspect a saved Full Scan in 2D or 3D, assign an owner and due date, and record the decision.",
         "Grouped findings and status updates",
         "Queryable issue records and review history",
         "SQLite · C#",
@@ -88,18 +90,18 @@ export const automationWorkflows: AutomationWorkflow[] = [
         "Makes review topics portable between coordination environments.",
       ],
       [
-        "Live Monitor Dashboard",
-        "Surface findings while modelling and make current issues easier to review.",
-        "Model changes and stored issue records",
-        "Updated coordination status and issue list",
-        "Revit add-in · C# · SQLite",
-        "Shortens the feedback loop when services are moved.",
+        "Local Clash Radar",
+        "In a separate workflow, Live Monitor checks a selected, added or edited host element and shows nearby clashes in Clash Radar.",
+        "Selected or changed host elements and nearby geometry",
+        "Local Radar results and optional CSV",
+        "Revit 2024 add-in · C#",
+        "Check a routing change immediately. Run Full Scan again to refresh the saved Dashboard results.",
       ],
     ]
   ),
   workflow(
     "bim-engine",
-    "Potential application: Nile Business City mechanical-floor coordination. Project-specific use of this engine has not been verified.",
+    "Example: review a duct crossing, move the duct in Revit, then repeat the original scan.",
     [
       [
         "Model Extraction",
@@ -134,26 +136,26 @@ export const automationWorkflows: AutomationWorkflow[] = [
         "Preserves context across repeated scans.",
       ],
       [
-        "2D / 3D Navigation",
-        "Present a navigable issues dashboard and guide review back to model context.",
+        "Inspect and Triage",
+        "Inspect the element pair in plan, 3D and section. Add a note, assign the issue or mark it reviewed.",
         "Issue records and model references",
         "Selected issue and contextual model view",
         "WPF · C# · Revit API",
         "Reduces the effort needed to locate a finding.",
       ],
       [
-        "RFI & Clash Reports",
-        "Turn reviewed findings into coordination outputs for engineering follow-up.",
-        "Reviewed issue records",
-        "RFI and clash reports",
-        "C# · report generation",
-        "Connects model review to a shareable coordination deliverable.",
+        "Rescan the Same Scope",
+        "A complete rescan resolves an issue that has disappeared. A persistent clash recurs, and a previously resolved clash reopens if it returns.",
+        "Updated model and the original scan scope",
+        "New, recurring, resolved and reopened findings",
+        "pyRevit · SQLite",
+        "Keeps findings outside the scanned scope available for their own review.",
       ],
     ]
   ),
   workflow(
     "plumbing-engine",
-    "Potential application: ENVI villa water/drainage reviews. Applicable rule editions and validated calculation examples still need confirmation.",
+    "Riverside Clinical Pavilion, a fictional hospital used in the published walkthrough.",
     [
       [
         "Model & Design Inputs",
@@ -180,12 +182,12 @@ export const automationWorkflows: AutomationWorkflow[] = [
         "Highlights where an engineer must review system sizing.",
       ],
       [
-        "Plant Calculations",
-        "Evaluate hot-water, tank and pump calculation workflows.",
-        "Demand and design assumptions",
-        "Plant calculation results",
-        "Python",
-        "Groups interdependent plant assumptions into a reviewable workflow.",
+        "Compare Supply Options",
+        "Compare a 30 m direct supply with a break tank and 45 m pump discharge. The upper ward rises 25 m above the inlet and the path loses 5.68 m.",
+        "Identical pipes and demands, with 12 m required at the ward",
+        "Residual head of −0.68 m on direct supply and 14.32 m on pumped supply",
+        "Python · network pressure calculation",
+        "Shows which supply option meets the upper ward’s pressure requirement.",
       ],
       [
         "QA/QC Dashboard",
