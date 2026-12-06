@@ -1,0 +1,46 @@
+[
+  {
+    "floor_m": 5,
+    "floor_overlap_iou": 0.945,
+    "matching_void_centroids_xy_m": [
+      [
+        -19.23,
+        2.96
+      ]
+    ],
+    "column_centres_near_arch_floor_edge_1m": 49,
+    "sampled_columns": 72
+  },
+  {
+    "floor_m": 9.3,
+    "floor_overlap_iou": 0.973,
+    "matching_void_centroids_xy_m": [
+      [
+        -19.23,
+        2.96
+      ],
+      [
+        6.94,
+        -1.0
+      ]
+    ],
+    "column_centres_near_arch_floor_edge_1m": 49,
+    "sampled_columns": 72
+  },
+  {
+    "floor_m": 13.5,
+    "floor_overlap_iou": 0.972,
+    "matching_void_centroids_xy_m": [
+      [
+        -19.23,
+        2.96
+      ],
+      [
+        6.94,
+        -1.0
+      ]
+    ],
+    "column_centres_near_arch_floor_edge_1m": 47,
+    "sampled_columns": 70
+  }
+]

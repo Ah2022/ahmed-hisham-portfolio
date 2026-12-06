@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild scene.js --bundle --minify --format=esm --legal-comments=inline --outfile=../../client/public/interactive/nqt/scene.js"
+  },
+  "dependencies": {
+    "three": "0.186.1",
+    "esbuild": "0.28.1"
+  }
+}
