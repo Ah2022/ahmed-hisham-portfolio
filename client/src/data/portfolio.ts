@@ -278,6 +278,9 @@ export interface AutomationTool {
   stack: string[];
   summary: string;
   capabilities: string[];
+  host: string;
+  repository: string;
+  guides: { label: string; href: string }[];
   output: string;
   color: string;
 }
@@ -285,11 +288,17 @@ export const automationTools: AutomationTool[] = [
   {
     id: "clashresolveai",
     name: "ClashResolveAI",
+    host: "Revit 2024 add-in",
+    repository: "https://github.com/Ah2022/ClashResolveAI",
+    guides: [{
+      label: "Explore Full Scan and Clash Radar",
+      href: "https://github.com/Ah2022/ClashResolveAI/blob/main/docs/USAGE_MAP.md",
+    }],
     type: "Personal tool",
     stack: ["C#", ".NET 4.8", "Revit API", "SQLite"],
     color: "#fb7185",
     summary:
-      "A Revit add-in for clash detection, issue grouping and lifecycle tracking.",
+      "Use Full Scan to review coordination issues in the Dashboard. While placing or moving an element, use Live Monitor to check nearby geometry in Clash Radar.",
     capabilities: [
       "Spatial hash grid for candidate detection",
       "Related clashes grouped into issues",
@@ -302,28 +311,40 @@ export const automationTools: AutomationTool[] = [
   {
     id: "bim-engine",
     name: "BIM Engine",
+    host: "pyRevit extension for Revit 2024",
+    repository: "https://github.com/Ah2022/BIM-Engine",
+    guides: [
+      { label: "Follow an issue through a rescan", href: "https://github.com/Ah2022/BIM-Engine/blob/main/docs/user-guide.md#use" },
+      { label: "View workflow diagram", href: "https://github.com/Ah2022/BIM-Engine/blob/main/docs/usage-map.svg" },
+    ],
     type: "Personal tool",
     stack: ["pyRevit", "C#", "SQLite", "WPF"],
     color: "#c4b5fd",
     summary:
-      "A model scanner and coordination engine with a navigable issues dashboard.",
+      "Inspect a hard clash in plan, 3D or section. After the model changes, rescan the same scope to see which issues persist, resolve or reopen.",
     capabilities: [
       "Single extraction of model element data",
       "Octree index for candidate pairs",
       "Exact solid intersections for hard clashes",
-      "2D / 3D issue navigation",
-      "RFI and clash reports",
+      "Plan, 3D and section previews",
+      "Issue history across comparable scans",
     ],
-    output: "Issue records, RFI/clash reports and a WPF dashboard.",
+    output: "Saved scan results and issue review history in a WPF dashboard.",
   },
   {
     id: "plumbing-engine",
-    name: "Plumbing Engine",
+    name: "Plumbing AI Engineer",
+    host: "Local Streamlit app",
+    repository: "https://github.com/Ah2022/Plumbing-AI-Engineer",
+    guides: [{
+      label: "Compare the two pressure runs",
+      href: "https://github.com/Ah2022/Plumbing-AI-Engineer#detailed-demo-walkthrough-for-the-engine",
+    }],
     type: "Personal tool",
-    stack: ["Python", "SQLite", "pyRevit"],
+    stack: ["Python", "Streamlit", "SQLite", "pyRevit"],
     color: "#5eead4",
     summary:
-      "A plumbing calculation and QA/QC engine with a model exchange layer.",
+      "At the fictional Riverside Clinical Pavilion, direct supply leaves the upper ward 12.68 m below its required pressure head. A break tank and pump put it 2.32 m above the requirement using the same pipes and demands.",
     capabilities: [
       "IPC, UPC, SBC 701 and Egyptian rule data",
       "Water, drainage, vent and storm sizing",
@@ -332,7 +353,7 @@ export const automationTools: AutomationTool[] = [
       "QA/QC dashboard and pyRevit exchange",
     ],
     output:
-      "Calculation reports and rule-based design review outputs. Rule editions and validation examples will accompany published demos.",
+      "Calculation reports, network pressure margins and saved design reviews.",
   },
 ];
 

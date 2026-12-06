@@ -1,5 +1,5 @@
 import { useEffect, useState, type CSSProperties } from "react";
-import { ArrowDownRight, ArrowUpRight, Workflow } from "lucide-react";
+import { ArrowDownRight, Workflow } from "lucide-react";
 import { automationWorkflows } from "@/data/automationWorkflows";
 import SectionHeading from "./SectionHeading";
 import "./automation.css";
@@ -55,7 +55,7 @@ export default function AutomationPipeline() {
             >
               <span>0{i + 1} / ENGINE</span>
               <strong>{t.name}</strong>
-              <small>{i === 3 ? "Prototype concept" : "Personal tool"}</small>
+              <small>{t.status}</small>
             </button>
           ))}
         </div>
@@ -67,8 +67,15 @@ export default function AutomationPipeline() {
               </span>
               <h3>{tool.name}</h3>
               <p>{tool.summary}</p>
+              {tool.resources && (
+                <div className="engine-links" aria-label={`${tool.name} resources`} role="group">
+                  {tool.resources.guides.map(guide => (
+                    <a key={guide.href} href={guide.href}>{guide.label}</a>
+                  ))}
+                  <a href={tool.resources.repository} aria-label={`${tool.name} source on GitHub`}>Source on GitHub</a>
+                </div>
+              )}
             </div>
-            <span className="engine-status">{tool.status}</span>
           </header>
           <ol
             className="workflow-nodes"
@@ -108,10 +115,6 @@ export default function AutomationPipeline() {
               </span>
               <h4>{node.title}</h4>
               <p>{node.description}</p>
-              <a href="#clash-demo">
-                Try the coordination sandbox{" "}
-                <ArrowUpRight size={15} aria-hidden="true" />
-              </a>
             </div>
             <dl>
               {[
@@ -119,7 +122,7 @@ export default function AutomationPipeline() {
                 ["Output", node.output],
                 ["Technology", node.technology],
                 ["Engineering benefit", node.benefit],
-                ["Related project use case", node.useCase],
+                ["Example use case", node.useCase],
               ].map(([label, value]) => (
                 <div key={label}>
                   <dt>{label}</dt>
@@ -130,11 +133,8 @@ export default function AutomationPipeline() {
           </article>
         </div>
         <p className="evidence-note">
-          The three personal tools are documented in Ahmed’s CV. These diagrams
-          explain their workflows; recordings and validated outputs remain the
-          next evidence step. Revit Model Auditor is a proposed prototype. The
-          browser demo below uses synthetic elements and has no live Revit
-          connection.
+          <a href="#clash-demo">Try the coordination sandbox</a> to move synthetic
+          elements and inspect clashes in a browser simulation.
         </p>
       </div>
     </section>
