@@ -1,0 +1,22 @@
+{
+  "drainage": {
+    "Pipe Fittings": 113,
+    "Pipes": 137,
+    "Plumbing Fixtures": 7
+  },
+  "fire": {
+    "Mechanical Equipment": 10,
+    "Pipe Accessories": 35,
+    "Pipe Fittings": 813,
+    "Pipes": 689,
+    "Sprinklers": 196
+  },
+  "hvac": {
+    "Air Terminals": 87,
+    "Duct Accessories": 65,
+    "Duct Fittings": 321,
+    "Ducts": 302,
+    "Flex Ducts": 24,
+    "Mechanical Equipment": 37
+  }
+}

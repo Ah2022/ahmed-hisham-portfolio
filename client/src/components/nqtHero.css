@@ -24,3 +24,11 @@
 .nqt-workflow summary { cursor:pointer; padding:9px 0; }
 .nqt-workflow p { margin:0 0 8px; }
 .nqt-workflow ul { margin:0 0 12px; padding-left:18px; }
+
+.nqt-systems { display:flex; flex-wrap:wrap; gap:6px; padding:10px 14px 0; }
+.nqt-systems button { display:inline-flex; align-items:center; gap:6px; border:1px solid #52646b; border-radius:5px; color:#eef4f3; background:#21323a; min-height:36px; padding:4px 9px; font:600 12px system-ui; cursor:pointer; }
+.nqt-systems button[aria-pressed=false] { color:#acb4bb; background:transparent; border-style:dashed; }
+.nqt-systems button[aria-pressed=false] .nqt-swatch { background:transparent!important; }
+.nqt-systems button:disabled { cursor:default; }
+.nqt-systems button:focus-visible { outline:2px solid #a1dcd2; outline-offset:2px; }
+.nqt-swatch { width:10px; height:10px; border:1px solid #b8c7cb; border-radius:50%; }

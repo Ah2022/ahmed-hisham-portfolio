@@ -25,7 +25,45 @@ export async function start(host, ready, failed) {
   const layers = new Map();
   let mode = 'building', disposed = false, view, request = 0;
   const abort = new AbortController();
-  const render = () => { if (!disposed && view) renderer.render(scene, camera); };
+  const pins = [];
+  let pinRequest;
+  function loadPins() {
+    if (!pinRequest) pinRequest = fetch('./anchors.json', {signal: abort.signal})
+      .then(response => response.ok ? response.json() : {})
+      .then(data => {
+        if (disposed) return;
+        for (const [key, item] of Object.entries(data)) {
+          const label = document.createElement('span');
+          label.className = 'system-pin pin-' + key;
+          label.textContent = item.label;
+          label.setAttribute('aria-hidden', 'true');
+          label.hidden = true;
+          host.append(label);
+          pins.push({key, label, point: new THREE.Vector3(...item.point), screen: new THREE.Vector3()});
+        }
+        render();
+      }).catch(() => {});
+  }
+  function render() {
+    if (disposed || !view) return;
+    renderer.render(scene, camera);
+    const width = host.clientWidth, height = host.clientHeight;
+    const occupied = [];
+    for (const {key, label, point, screen} of pins) {
+      label.hidden = true;
+      if (mode !== 'mep' || state[key] < .96) continue;
+      screen.copy(point).project(camera);
+      const x = (1 + screen.x) * width / 2, y = (1 - screen.y) * height / 2;
+      const boxWidth = label.textContent.length * 6 + 22;
+      const left = x + boxWidth + 7 > width ? x - boxWidth : x;
+      if (left < 0 || left + boxWidth > width || y < 28 || y > height - 34) continue;
+      if (occupied.some(box => Math.abs(box.y - y) < 24 && left < box.right && left + boxWidth > box.left)) continue;
+      occupied.push({left, right:left + boxWidth, y});
+      label.style.left = x + 'px'; label.style.top = y + 'px';
+      label.classList.toggle('align-left', left < x);
+      label.hidden = false;
+    }
+  }
   const resize = () => {
     if (!view || !host.clientHeight) return;
     const aspect = host.clientWidth / host.clientHeight;
@@ -61,30 +99,91 @@ export async function start(host, ready, failed) {
     }
     const root = (await loader.parseAsync(decoded, '')).scene;
     if (disposed) { release(root); throw Error('Viewer closed'); }
-    root.traverse(o => { if (o.isMesh) { o.material.flatShading = true; o.material.needsUpdate = true; } });
+    root.traverse(o => { if (o.isMesh) { o.material.flatShading = true; o.material.forceSinglePass = true; o.material.needsUpdate = true; } });
     root.visible = false; scene.add(root);
     return root;
   }
-  async function select(key) {
+  const roots = new Map();
+  const services = ['fire', 'drainage', 'hvac'];
+  const offsets = { east: [2.4,0,0], west: [-2.4,0,0], north: [0,0,-2.4], south: [0,0,2.4] };
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let frame = 0, painted = false, selectedSystems = services;
+  let state = { building: 0, structure: 0, fire: 0, drainage: 0, hvac: 0, peel: 0 };
+  function show(next) {
+    state = next;
+    for (const [key, root] of roots) {
+      const opacity = next[key];
+      root.visible = opacity > .001;
+      if (!root.visible) continue;
+      root.traverse(mesh => {
+        if (!mesh.isMesh) return;
+        const mat = mesh.material;
+        const translucent = opacity < .999;
+        if (mat.transparent !== translucent) {
+          mat.transparent = translucent;
+          mat.depthWrite = !translucent;
+          mat.needsUpdate = true;
+        }
+        mat.opacity = opacity;
+        if (key === 'building') {
+          const offset = offsets[mesh.name.split('_').pop()];
+          if (offset) mesh.position.set(...offset).multiplyScalar(next.peel);
+        }
+      });
+    }
+    render();
+  }
+  function load(key) {
+    if (!layers.has(key)) layers.set(key, getLayer(key).then(root => {
+      roots.set(key, root);
+      return root;
+    }).catch(error => { layers.delete(key); throw error; }));
+    return layers.get(key);
+  }
+  async function select(key, enabled = services) {
     const serial = ++request;
+    cancelAnimationFrame(frame);
     mode = key;
-    if (!layers.has(key)) layers.set(key, getLayer(key).catch(e => { layers.delete(key); throw e; }));
+    selectedSystems = services.filter(system => enabled.includes(system));
+    if (key === 'mep') loadPins();
+    const required = key === 'mep' ? ['structure', ...selectedSystems] : [key];
     try {
-      const root = await layers.get(key);
+      await Promise.all(required.map(load));
       if (disposed || serial !== request) return;
-      scene.children.forEach(o => { if (o.isGroup) o.visible = o === root; });
-      resize(); ready(key);
-    } catch (error) { if (!disposed && serial === request) failed(error); }
+      const target = { building: 0, structure: 0, fire: 0, drainage: 0, hvac: 0, peel: key === 'building' ? 0 : 1 };
+      if (key === 'mep') {
+        target.structure = selectedSystems.length ? .10 : 1;
+        for (const system of selectedSystems) target[system] = 1;
+      } else {
+        target[key] = 1;
+      }
+      const from = { ...state };
+      const duration = painted && !reduced.matches ? 650 : 0;
+      const startTime = performance.now();
+      function step(now) {
+        if (disposed || serial !== request) return;
+        const t = duration && !reduced.matches ? Math.min(1, (now - startTime) / duration) : 1;
+        const ease = t * t * (3 - 2 * t);
+        const next = { ...target };
+        for (const name of Object.keys(target)) next[name] = from[name] + (target[name] - from[name]) * ease;
+        show(next);
+        if (t < 1) frame = requestAnimationFrame(step);
+        else { painted = true; ready(key); }
+      }
+      step(startTime);
+    } catch (error) {
+      if (!disposed && serial === request) failed(error);
+    }
   }
   function dispose() {
     if (disposed) return;
-    disposed = true; abort.abort(); observer.disconnect(); controls.dispose();
+    disposed = true; cancelAnimationFrame(frame); abort.abort(); observer.disconnect(); controls.dispose();
     scene.traverse(o => { if (o.geometry) { o.geometry.dispose(); o.material.dispose(); } });
-    renderer.dispose(); renderer.domElement.remove();
+    renderer.dispose(); renderer.domElement.remove(); pins.forEach(pin => pin.label.remove());
   }
   window.addEventListener('pagehide', e => { if (!e.persisted) dispose(); });
   renderer.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); failed(Error('Graphics context lost')); });
-  renderer.domElement.addEventListener('webglcontextrestored', () => { if (!disposed) select(mode); });
+  renderer.domElement.addEventListener('webglcontextrestored', () => { if (!disposed) select(mode, selectedSystems); });
   try {
     const response = await fetch('./view.json', {signal:abort.signal});
     if (!response.ok) throw Error('View unavailable');

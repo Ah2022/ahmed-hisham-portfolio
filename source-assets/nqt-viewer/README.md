@@ -1,6 +1,6 @@
 # NQT hero model handoff
 
-The homepage loads the NQT architectural export in its saved Revit camera direction. The separate structural export uses the same origin. Select **Structure** to inspect registration from the same orbit. The three remaining controls retain navigable portfolio workflow summaries while the NQT coordination data is pending.
+The homepage loads the NQT architectural export in its saved Revit camera direction. The separate structural export uses the same origin. Select **Structure** to inspect registration from the same orbit. MEP overlays the registered service geometry on the structure. Clashes and Automation retain the portfolio workflow summaries.
 
 ## Registration
 
@@ -28,4 +28,27 @@ The converter targets these binary FBX 7400 Revit exports. It applies model tran
 
 ## Interaction
 
-Drag horizontally or focus the 3D view and use the arrow keys to rotate. Use the zoom buttons, plus/minus keys, or Home to reset. The phase-two structural switch preserves the camera. If WebGL or geometry loading fails, the matching poster, mode description and retry action remain available.
+Drag horizontally or focus the 3D view and use the arrow keys to rotate. Use the zoom buttons, plus/minus keys, or Home to reset. The 650 ms façade reveal moves complete exterior element groups outward and fades the architecture. The same camera and orbit target carry through Building, Structure and MEP. Reduced motion applies the final state directly. If WebGL or geometry loading fails, the matching poster, mode description and retry action remain available.
+
+
+## Coordinated services
+
+The MEP asset comes from `RVTNQTMEP.fbx`. The extraction resolves Revit FBX metadata inheritance from family to type to instance, then uses category, system classification and system type to select geometry. Architecture and structural references in the coordinated export serve as registration witnesses. The viewer uses the earlier structural layer for context.
+
+| Layer | Mesh instances | Routed elements and equipment | Gzip transfer |
+| --- | ---: | --- | ---: |
+| Fire protection | 1,743 | 689 pipes, 196 sprinklers, fittings, accessories and equipment | 2.43 MB |
+| Drainage and vent | 257 | 137 pipes, soil and waste fittings, vent fittings and connected fixtures | 0.40 MB |
+| HVAC | 836 | 302 rigid ducts, 24 flex ducts, terminals, dampers, fittings and equipment | 0.17 MB |
+
+The pipe classification inventory contains wet fire protection, sanitary and vent. Unclassified pipe fittings are omitted. The three layer files load on first use in MEP mode and share the architecture's world coordinates. Enabled filters persist across modes. If every system is hidden, the structural frame returns to full opacity. Pins identify the modeled fire pump, a vent stack and a supply air duct.
+
+Matched IFC GUIDs in the coordinated export include 93 structural columns, 531 framing elements and 29 structural floors from the dedicated structural export. Their six world-space bounding coordinates agreed to the nearest millimetre. The architectural export also matched 1,004 curtain panels. This tests registration of the linked references; it does not certify clash clearance.
+
+Regenerate the service meshes, anchor locations and category counts with:
+
+```sh
+python prepare_services.py RVTNQTMEP.fbx ../../client/public/interactive/nqt ../../docs/nqt/services.json
+```
+
+[MEP view](../../client/public/interactive/nqt/mep.webp) · [Exported category counts](../../docs/nqt/services.json)
