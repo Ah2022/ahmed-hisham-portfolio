@@ -171,9 +171,12 @@ pnpm build:site
 
 ### Custom domain
 
-The site deploys to GitHub Pages from the `build` directory. The `client/public/CNAME`
-file keeps `ahmedh.works` attached to each deployment. At the domain registrar, point
-the apex domain to GitHub Pages by adding these A records:
+The GitHub Actions workflow deploys the static site from the `build` directory. In
+the repository's **Settings → Pages**, choose **GitHub Actions** as the build and
+deployment source and set the custom domain to `ahmedh.works`. The CNAME files keep
+the domain attached to both the repository's Pages configuration and deployments.
+At the domain registrar, point the apex domain to GitHub Pages by adding these A
+records:
 
 | Type | Host | Value |
 | --- | --- | --- |
