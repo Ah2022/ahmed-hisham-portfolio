@@ -2,7 +2,7 @@
 
 A modern, interactive portfolio website for **Ahmed Hisham**, a BIM Automation Engineer, MEP BIM Modeler, Revit Add-in Developer, and AI + BIM Integration Specialist.
 
-> **Live Site:** [Ahmed Hisham BIM Portfolio](https://ahmed-hisham-bim-portfolio.ah256.chatgpt.site)
+> **Live Site:** [ahmedh.works](https://ahmedh.works)
 
 ## Portfolio status
 
@@ -24,12 +24,12 @@ The following images showcase the current visual direction and project presentat
 
 <table>
   <tr>
-    <td align="center"><a href="https://ahmed-hisham-bim-portfolio.ah256.chatgpt.site/projects/smc-hospital"><img src="./docs/images/projects/smc-hospital.png" alt="SMC Hospital project image" width="380" /></a><br /><strong>SMC Hospital</strong></td>
-    <td align="center"><a href="https://ahmed-hisham-bim-portfolio.ah256.chatgpt.site/projects/nile-business-city"><img src="./docs/images/projects/nile-business-city.png" alt="Nile Business City project image" width="380" /></a><br /><strong>Nile Business City</strong></td>
+    <td align="center"><a href="https://ahmedh.works/projects/smc-hospital"><img src="./docs/images/projects/smc-hospital.png" alt="SMC Hospital project image" width="380" /></a><br /><strong>SMC Hospital</strong></td>
+    <td align="center"><a href="https://ahmedh.works/projects/nile-business-city"><img src="./docs/images/projects/nile-business-city.png" alt="Nile Business City project image" width="380" /></a><br /><strong>Nile Business City</strong></td>
   </tr>
   <tr>
-    <td align="center"><a href="https://ahmed-hisham-bim-portfolio.ah256.chatgpt.site/projects/ceer-automotive-park"><img src="./docs/images/projects/ceer-automotive-supplier-park.png" alt="CEER Automotive Supplier Park project image" width="380" /></a><br /><strong>CEER Automotive Supplier Park</strong></td>
-    <td align="center"><a href="https://ahmed-hisham-bim-portfolio.ah256.chatgpt.site/projects/envi-al-shafa"><img src="./docs/images/projects/envi-al-shafa-project.png" alt="ENVI Al Shafa project image" width="380" /></a><br /><strong>ENVI Al Shafa</strong></td>
+    <td align="center"><a href="https://ahmedh.works/projects/ceer-automotive-park"><img src="./docs/images/projects/ceer-automotive-supplier-park.png" alt="CEER Automotive Supplier Park project image" width="380" /></a><br /><strong>CEER Automotive Supplier Park</strong></td>
+    <td align="center"><a href="https://ahmedh.works/projects/envi-al-shafa"><img src="./docs/images/projects/envi-al-shafa-project.png" alt="ENVI Al Shafa project image" width="380" /></a><br /><strong>ENVI Al Shafa</strong></td>
   </tr>
 </table>
 
@@ -39,10 +39,10 @@ The following images showcase the current visual direction and project presentat
 - Interactive portrait, responsive layout, keyboard support, touch support, and reduced-motion behavior
 - Evidence-linked metric rail and command-style navigation
 - Four professional project case studies:
-  - [SMC Hospital](https://ahmed-hisham-bim-portfolio.ah256.chatgpt.site/projects/smc-hospital)
-  - [Nile Business City](https://ahmed-hisham-bim-portfolio.ah256.chatgpt.site/projects/nile-business-city)
-  - [CEER Automotive Supplier Park](https://ahmed-hisham-bim-portfolio.ah256.chatgpt.site/projects/ceer-automotive-park)
-  - [ENVI Al Shafa](https://ahmed-hisham-bim-portfolio.ah256.chatgpt.site/projects/envi-al-shafa)
+  - [SMC Hospital](https://ahmedh.works/projects/smc-hospital)
+  - [Nile Business City](https://ahmedh.works/projects/nile-business-city)
+  - [CEER Automotive Supplier Park](https://ahmedh.works/projects/ceer-automotive-park)
+  - [ENVI Al Shafa](https://ahmedh.works/projects/envi-al-shafa)
 - Project filters and expandable scope, workflow, deliverables, coordination, and result sections
 - Experience timeline with BIM, MEP, Automation, Maintenance, Site Engineering, and Education filters
 - Three named personal automation tools:
@@ -168,6 +168,23 @@ For static hosting:
 ```bash
 pnpm build:site
 ```
+
+### Custom domain
+
+The site deploys to GitHub Pages from the `build` directory. The `client/public/CNAME`
+file keeps `ahmedh.works` attached to each deployment. At the domain registrar, point
+the apex domain to GitHub Pages by adding these A records:
+
+| Type | Host | Value |
+| --- | --- | --- |
+| A | `@` | `185.199.108.153` |
+| A | `@` | `185.199.109.153` |
+| A | `@` | `185.199.110.153` |
+| A | `@` | `185.199.111.153` |
+| CNAME | `www` | `ah2022.github.io` |
+
+Remove any conflicting A/AAAA records for `@` and CNAME/A records for `www`.
+DNS changes can take up to 24 hours to propagate.
 
 ## Contact
 
