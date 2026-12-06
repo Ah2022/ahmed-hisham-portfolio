@@ -38,11 +38,11 @@ export default function SMCInteractiveModel() {
         <div className="smc-interactive-copy">
           <span className="demo-badge">SMC / BUILDING ANATOMY</span>
           <h3>Explore the building.<br />Reveal the systems.</h3>
-          <p>Orbit the hospital, peel back its façade, lift the roof and explore the structure, drainage and medical gas models.</p>
+          <p>Orbit the hospital, reveal its systems, or step inside the Basement 5 parking level.</p>
           <Dialog.Trigger asChild>
             <button className="smc-launch"><Box size={18} aria-hidden="true" /> Launch interactive 3D <ArrowUpRight size={18} aria-hidden="true" /></button>
           </Dialog.Trigger>
-          <small>Explore the 3DView2 architecture manually. Choose Play tour to load the detailed 3DView model one chapter at a time.</small>
+          <small>Explore the reconstructed façade in 3DView2. Play tour crosses the whole of Basement 5 in cutaway, then follows the parking aisles at eye level in the detailed 3DView model.</small>
         </div>
       </section>
       <Dialog.Portal>
@@ -56,7 +56,7 @@ export default function SMCInteractiveModel() {
               <Dialog.Close aria-label="Close interactive 3D"><X size={20} aria-hidden="true" /></Dialog.Close>
             </div>
           </div>
-          <Dialog.Description className="sr-only">Interactive hospital model. Drag to orbit, scroll or pinch to zoom, and choose a system. Escape closes the viewer.</Dialog.Description>
+          <Dialog.Description className="sr-only">Interactive hospital model. Drag to orbit, scroll or pinch to zoom, and choose a system. Choose Walk inside for first-person movement. Escape returns to orbit; press it again to close the viewer.</Dialog.Description>
           {fullscreenError && <p role="status" className="smc-fullscreen-message">{fullscreenError}</p>}
           {open && <iframe ref={frame} src={viewerUrl} title="SMC hospital interactive 3D model" allow="fullscreen" />}
         </Dialog.Content>
