@@ -13,7 +13,7 @@ import Footer from "@/components/Footer";
 import ProjectPreview from "@/components/ProjectPreview";
 import ProjectCover from "@/components/ProjectCover";
 import SMCGallery from "@/components/SMCGallery";
-import SMCInteractiveModel from "@/components/SMCInteractiveModel";
+import BuildingInteractiveModel from "@/components/SMCInteractiveModel";
 import NBCGallery from "@/components/NBCGallery";
 import NBCFloorComparison from "@/components/NBCFloorComparison";
 import AlShafaaGallery from "@/components/AlShafaaGallery";
@@ -175,9 +175,25 @@ function CaseStudy({ project }: { project: Project }) {
               <AlShafaaGallery />
             ) : (
               <>
+                {project.slug === "ceer-automotive-park" && (
+                  <>
+                    <div className="smc-gallery">
+                      <figure>
+                        <a href="/images/projects/ceer-pl2-exterior.webp" target="_blank" rel="noopener noreferrer" aria-label="Open the full-resolution PL2 exterior render in a new tab">
+                          <img src="/images/projects/ceer-pl2-exterior.webp" width="3200" height="1800" loading="lazy" decoding="async" alt="Elevated view of the PL2 factory showing its stepped roof, glazed entrance and loading bays." />
+                        </a>
+                        <figcaption>
+                          <strong>PL2 architectural model</strong>
+                          <span>Exterior view rendered from the Revit FBX with illustrative metal and glass finishes.</span>
+                        </figcaption>
+                      </figure>
+                    </div>
+                    <BuildingInteractiveModel project="ceer" />
+                  </>
+                )}
                 {project.slug === "smc-hospital" ? (
                   <>
-                    <SMCInteractiveModel />
+                    <BuildingInteractiveModel />
                     <SMCGallery />
                   </>
                 ) : project.slug === "nile-business-city" ? (

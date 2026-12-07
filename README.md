@@ -169,25 +169,11 @@ For static hosting:
 pnpm build:site
 ```
 
-### Custom domain
+### Publishing to ahmedh.works
 
-The GitHub Actions workflow deploys the static site from the `build` directory. In
-the repository's **Settings → Pages**, choose **GitHub Actions** as the build and
-deployment source and set the custom domain to `ahmedh.works`. The CNAME files keep
-the domain attached to both the repository's Pages configuration and deployments.
-At the domain registrar, point the apex domain to GitHub Pages by adding these A
-records:
+Merge a pull request into `main` to publish the portfolio to the existing ChatGPT Site at [ahmedh.works](https://ahmedh.works/). The **Publish merged portfolio changes** automation builds the latest main revision, deploys it through Sites and verifies the live assets. A direct push without a pull request does not trigger this automation.
 
-| Type | Host | Value |
-| --- | --- | --- |
-| A | `@` | `185.199.108.153` |
-| A | `@` | `185.199.109.153` |
-| A | `@` | `185.199.110.153` |
-| A | `@` | `185.199.111.153` |
-| CNAME | `www` | `ah2022.github.io` |
-
-Remove any conflicting A/AAAA records for `@` and CNAME/A records for `www`.
-DNS changes can take up to 24 hours to propagate.
+The GitHub Pages workflow is a separate deployment. The production domain is managed by Sites.
 
 ## Contact
 

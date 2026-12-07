@@ -1,6 +1,7 @@
 import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 const assets = [
+  ["ceer-pl2-exterior.webp", "client/public/images/projects/ceer-pl2-exterior.webp"],
   [["ceer-sheet-ASP-MBL-PL2-00-SD-PH-00026.pdf.part1", "ceer-sheet-ASP-MBL-PL2-00-SD-PH-00026.pdf.part2"], "client/public/documents/projects/ceer-sheets/ASP-MBL-PL2-00-SD-PH-00026.pdf"],
   [["ceer-sheet-ASP-MBL-PL2-00-SD-PH-00026.webp.part1"], "client/public/images/projects/ceer-sheets/ASP-MBL-PL2-00-SD-PH-00026.webp"],
   [["ceer-sheet-ASP-MBL-PL2-XX-SD-PH-00116.pdf.part1", "ceer-sheet-ASP-MBL-PL2-XX-SD-PH-00116.pdf.part2"], "client/public/documents/projects/ceer-sheets/ASP-MBL-PL2-XX-SD-PH-00116.pdf"],

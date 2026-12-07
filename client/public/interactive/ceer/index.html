@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CEER Supplier Park · PL2 architectural model</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;color:#153438;background:#dce7e8;font:1rem/1.45 system-ui,sans-serif}
+    main{display:grid;height:100dvh;grid-template-rows:auto minmax(0,1fr) auto}
+    header,footer{padding:12px clamp(12px,3vw,30px);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;background:#f1f6f5}
+    h1{font-size:clamp(16px,2vw,22px);margin:0}nav{display:flex;gap:6px;flex-wrap:wrap}
+    button{font:inherit;min-height:40px;cursor:pointer;color:inherit;background:transparent;border:1px solid #899fa0;border-radius:7px;padding:5px 12px}
+    button[aria-pressed=true]{background:#164e50;color:white;border-color:#164e50}button:focus-visible,canvas:focus-visible{outline:3px solid #00958a;outline-offset:-3px}
+    #stage{min-height:0;position:relative}canvas{width:100%;height:100%;display:block;touch-action:none}
+    #status{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#f1f6f5;padding:12px 18px;border-radius:8px;text-align:center}
+    footer{font-size:14px}footer p{margin:0}button:disabled{opacity:.55}
+  </style>
+</head>
+<body><main>
+  <header><h1>CEER Supplier Park · PL2</h1><nav aria-label="Model view">
+    <button id="architecture" aria-pressed="true" disabled>Architectural model</button>
+    <button id="facade" aria-pressed="false" disabled>Façade only</button>
+    <button id="reset" disabled>Reset view</button>
+  </nav></header>
+  <div id="stage"><canvas tabindex="0" aria-label="CEER building. Drag or use the arrow keys to orbit. Scroll, pinch or use plus and minus to zoom."></canvas><div id="status" role="status">Loading PL2 geometry…</div></div>
+  <footer><p id="details" aria-live="polite"></p><p>Drag to orbit · Scroll or pinch to zoom</p></footer>
+</main><script defer src="./viewer.js"></script></body></html>
