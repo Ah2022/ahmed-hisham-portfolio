@@ -13,7 +13,7 @@ const serviceLayers = [
 ] as const;
 type ServiceId = (typeof serviceLayers)[number]["id"];
 const summaries: Record<Mode, string> = {
-  Building: "Explore the complete NQT building, from the glazed entrance façade to the roof and site.",
+  Building: "Explore the complete building, from the glazed entrance façade to the roof and site.",
   Structure: "The concrete frame, walls and floor openings share the architectural model’s Revit coordinates.",
   MEP: "Inspect sprinkler branches and pump equipment, soil and vent pipes, and HVAC ductwork over the structural frame.",
   Clashes: "The coordination sandbox demonstrates issue inspection. An NQT clash viewpoint is pending.",
@@ -46,11 +46,11 @@ export default function Hero() {
           <div className="hero-eyebrow"><span /> CAIRO, EGYPT · BIM &amp; AUTOMATION</div>
           <h1 id="nqt-title">Ahmed <span>Hisham.</span></h1>
           <p className="hero-role">BIM Engineer &amp; Revit Add-in Developer</p>
-          <p className="hero-value">I coordinate plumbing and fire protection in Revit and build tools that help teams resolve clashes.</p>
+          <p className="hero-value">Specializing in multidisciplinary BIM coordination, clash detection, model quality control and BIM automation.</p>
           <div className="hero-ctas"><a className="hero-cta-primary" href="#projects">Explore BIM Work <span aria-hidden="true">↗</span></a></div>
         </div>
         <div className="nqt-explorer">
-          <div className="nqt-heading"><strong>The Coordinated Building</strong><span>NQT · Revit model</span></div>
+          <div className="nqt-heading"><strong>The Coordinated Building</strong><span>Revit model</span></div>
           <iframe ref={frame} src="/interactive/nqt/index.html" title="NQT interactive building. Rotate, zoom and reset the model." className="nqt-frame" />
           <div className="nqt-tabs" role="group" aria-label="Building visualization mode">
             {modes.map(item => <button key={item} type="button" aria-pressed={item === mode} aria-controls="nqt-summary" onClick={() => setMode(item)}>{item}</button>)}
@@ -78,7 +78,7 @@ export default function Hero() {
         </div>
         <div className="nqt-secondary">
           <InteractivePortrait color={detail?.color ?? "#8edbd1"} />
-          <nav aria-label="More about Ahmed"><a href="#automation-tools">Automation tools</a><a href="/documents/ahmed-hisham-cv.pdf" download>Download CV</a><a href="#contact">Get in touch</a></nav>
+          <nav aria-label="More about Ahmed"><a href="/documents/ahmed-hisham-cv.pdf" download>Download CV</a><a href="#contact">Get in touch</a></nav>
         </div>
       </div>
     </section>
