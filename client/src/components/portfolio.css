@@ -70,6 +70,7 @@
   transform: translateY(0);
 }
 .command-nav {
+  --panel-inset: 16px;
   position: fixed;
   top: 18px;
   left: 50%;
@@ -86,7 +87,7 @@
   display: flex;
   align-items: center;
   gap: 22px;
-  padding: 12px 16px;
+  padding: 12px var(--panel-inset);
   min-height: 61px;
 }
 .command-brand {
@@ -158,6 +159,7 @@
   color: #d6e1ef;
 }
 .command-progress {
+  margin-inline: var(--panel-inset);
   height: 2px;
   background: #233044;
   border-radius: 0 0 12px 12px;
@@ -1183,13 +1185,14 @@
     margin-left: auto;
   }
   .command-bar {
-    padding: 8px 12px;
+    padding: 8px var(--panel-inset);
     min-height: 58px;
   }
   .command-brand > span {
     display: block;
   }
   .command-nav {
+    --panel-inset: 12px;
     top: 12px;
   }
   .portfolio-section {
