@@ -395,24 +395,6 @@ export const experiences: Experience[] = [
     })),
   },
   {
-    id: "tools",
-    organization: "Independent / in-house development",
-    role: "BIM automation tools",
-    date: "Dates not specified in CV",
-    location: "Revit development",
-    categories: ["Automation", "BIM"],
-    responsibilities: [
-      "Develop ClashResolveAI for clash detection and issue tracking.",
-      "Build BIM Engine for scanning, geometry checks and coordination reporting.",
-      "Develop Plumbing Engine for calculations, rule checks and QA/QC.",
-    ],
-    tools: ["C#", "Python", "Revit API", "pyRevit", "SQLite"],
-    evidence: automationTools.map(t => ({
-      label: t.name,
-      href: `/#tool-${t.id}`,
-    })),
-  },
-  {
     id: "oppo",
     organization: "Oppo Mobile Assembly",
     role: "Maintenance Engineer",
