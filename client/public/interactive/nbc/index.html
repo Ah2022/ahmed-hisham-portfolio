@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tower A · Nile Business City</title>
+<style>
+body{margin:0;background:radial-gradient(ellipse at 50% 42%,#294054,#091420 85%);color:#dbeafe;font:14px system-ui}
+canvas{display:block;width:100vw;height:100vh;touch-action:none;cursor:grab;outline-offset:-4px}
+canvas:active{cursor:grabbing}
+nav{position:absolute;right:10px;bottom:10px;display:grid;gap:5px}
+button{background:#101c2be6;color:#80ebdc;border:1px solid #496078;border-radius:9px;font:21px system-ui;width:44px;height:44px;cursor:pointer}
+button:hover{background:#234258}
+p{position:absolute;inset:40% 10% auto;text-align:center}
+</style>
+<canvas tabindex="0" aria-label="Tower A. Drag or use arrow keys to orbit. Use plus and minus to zoom, Shift and drag to pan, Home to reset."></canvas>
+<p role="status">Loading Tower A…</p>
+<nav aria-label="Camera">
+<button aria-label="Zoom in">+</button>
+<button aria-label="Zoom out">−</button>
+<button aria-label="Reset view">↺</button>
+</nav>
+<script type="module" src="./tower.js"></script>
+</html>
